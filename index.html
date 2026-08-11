@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>document.documentElement.classList.add('js');</script>
+<title>Atlas Construction | Builder in Cardiff — Extensions, Conversions &amp; Renovations</title>
+<meta name="description" content="Atlas Construction is a Cardiff builder specialising in extensions, loft conversions and renovations. Free site visits, fixed quotes, workmanship guaranteed. Call 07429 964695.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#eaebe7;
+  --mist:#dfe0d9;
+  --line:#c8cac0;
+  --ink:#20222a;
+  --night:#16181f;
+  --orange:#e4572e;
+  --orange-deep:#c0401a;
+  --muted:#5c6069;
+  --white:#f4f5f1;
+  --display:'Archivo',sans-serif;
+  --body:'Public Sans',sans-serif;
+  --w:1180px;
+  --r:14px;
+  --sec:clamp(4rem,8vw,6.5rem);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.62;font-size:1rem;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+.container{max-width:var(--w);margin:0 auto;padding:0 clamp(20px,4vw,32px)}
+h1,h2,h3,.display{font-family:var(--display);font-weight:800;line-height:1.08;letter-spacing:-.01em}
+h2{font-size:clamp(1.8rem,3.4vw,2.6rem)}
+p{color:var(--muted)}
+section{position:relative}
+.sec-pad{padding:var(--sec) 0}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-bottom:.9rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;border-radius:999px;padding:.85rem 1.5rem;font-weight:700;font-size:.95rem;text-decoration:none;border:0;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease,background .25s ease;font-family:inherit}
+.btn-orange{background:var(--orange);color:#fff}
+.btn-orange:hover{background:var(--orange-deep);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 1.5px var(--orange);color:var(--orange-deep)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:.8rem 1.2rem;z-index:200;border-radius:0 0 8px 0}
+.skip:focus{left:0}
+
+/* signature: hazard-stripe (barrier tape) */
+.hazard{height:14px;background:repeating-linear-gradient(45deg,var(--orange) 0 20px,var(--night) 20px 40px)}
+
+/* ============ NAV ============ */
+.nav{position:sticky;top:0;z-index:100;transition:background .3s ease,box-shadow .3s ease}
+.nav.scrolled{background:rgba(234,235,231,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.nav .container{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-weight:700}
+.brand-mark{width:34px;height:34px}
+.brand-name{display:flex;flex-direction:column;line-height:1.05}
+.brand-name b{font-family:var(--display);font-size:1.05rem;letter-spacing:.01em}
+.brand-name span{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);font-weight:700}
+.nav-links{display:flex;gap:1.6rem;align-items:center;list-style:none}
+.nav-links a{text-decoration:none;font-size:.92rem;font-weight:600;color:var(--ink);opacity:.75;transition:opacity .2s}
+.nav-links a:hover{opacity:1}
+.nav-phone{display:inline-flex;align-items:center;gap:.45rem;background:var(--night);color:#fff;padding:.55rem 1.05rem;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none;transition:background .25s}
+.nav-phone:hover{background:var(--orange)}
+.nav-burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;position:relative}
+.nav-burger span{position:absolute;left:11px;right:11px;height:2px;background:var(--ink);border-radius:2px;transition:transform .3s ease,opacity .3s ease}
+.nav-burger span:nth-child(1){top:15px}
+.nav-burger span:nth-child(2){top:22px}
+.nav-burger span:nth-child(3){top:29px}
+body.menu-open .nav-burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+body.menu-open .nav-burger span:nth-child(2){opacity:0}
+body.menu-open .nav-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:960px){
+  .nav-links{position:fixed;inset:0;background:var(--night);color:#fff;flex-direction:column;justify-content:center;gap:2rem;display:flex;transform:translateY(-100%);transition:transform .35s cubic-bezier(.22,1,.36,1);z-index:-1}
+  body.menu-open .nav-links{transform:translateY(0)}
+  .nav-links a{color:#fff;font-size:1.4rem;opacity:1}
+  .nav-phone{display:none}
+  .nav-burger{display:block}
+}
+
+/* ============ HERO ============ */
+.hero{background:linear-gradient(180deg,var(--mist) 0%,var(--paper) 100%)}
+.hero-inner{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,4rem);align-items:center;padding-top:clamp(3rem,7vw,5.5rem);padding-bottom:clamp(3rem,7vw,5rem)}
+.hero .kicker{display:inline-flex;align-items:center;gap:.5rem;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-deep);background:var(--white);border:1px solid var(--line);border-radius:999px;padding:.45rem 1rem;margin-bottom:1.4rem}
+.hero h1{font-size:clamp(2.4rem,5.6vw,4.1rem);font-weight:900;letter-spacing:-.02em}
+.hero h1 span{color:var(--orange)}
+.hero p.lead{font-size:clamp(1.02rem,1.6vw,1.18rem);margin:1.3rem 0 1.9rem;max-width:30rem}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:.8rem}
+.hero-photo{position:relative;border-radius:var(--r);overflow:hidden;box-shadow:0 24px 50px rgba(22,24,31,.22)}
+.hero-photo img{width:100%;height:clamp(300px,40vw,460px);object-fit:cover}
+.hero-photo .hazard{position:absolute;top:0;left:0;right:0}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:2.6rem;padding-top:2rem;gap:1.5rem}
+.hero-stats .num{font-family:var(--display);font-weight:800;font-size:clamp(1.7rem,3vw,2.3rem);color:var(--ink);line-height:1}
+.hero-stats .num small{color:var(--orange);font-size:.6em}
+.hero-stats .lbl{font-size:.82rem;color:var(--muted);margin-top:.4rem;font-weight:500}
+@media(max-width:900px){.hero-inner{grid-template-columns:1fr}.hero-photo{max-height:340px}}
+
+/* ============ SERVICES ============ */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2.5vw,1.6rem);margin-top:2.6rem}
+.svc{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:1.8rem 1.6rem;transition:transform .25s ease,box-shadow .25s ease}
+.svc:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(22,24,31,.1)}
+.svc .ic{width:46px;height:46px;border-radius:12px;background:var(--mist);display:grid;place-items:center;margin-bottom:1.1rem}
+.svc .ic svg{width:24px;height:24px;stroke:var(--orange-deep)}
+.svc h3{font-size:1.16rem;margin-bottom:.45rem}
+.svc p{font-size:.92rem}
+@media(max-width:1024px){.services-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.services-grid{grid-template-columns:1fr}}
+
+/* ============ WHY / DARK ============ */
+.why{background:var(--night);color:#fff}
+.why .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.why h2{color:#fff;margin-bottom:1.2rem}
+.why p{color:rgba(255,255,255,.72);max-width:29rem}
+.why-list{list-style:none;margin-top:1.8rem;display:grid;gap:.95rem}
+.why-list li{display:flex;gap:.8rem;align-items:flex-start;font-weight:600;color:#fff;font-size:.98rem}
+.why-list svg{flex:none;width:20px;height:20px;margin-top:2px;stroke:var(--orange)}
+.why-list span{opacity:.75;font-weight:500;display:block;font-size:.9rem}
+.why-photo{position:relative;border-radius:var(--r);overflow:hidden}
+.why-photo img{width:100%;height:clamp(260px,30vw,400px);object-fit:cover}
+.why-photo .hazard{position:absolute;bottom:0;left:0;right:0}
+@media(max-width:900px){.why .wrap{grid-template-columns:1fr}.why-photo{order:-1;max-height:220px}}
+
+/* ============ PROCESS ============ */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1rem,3vw,2rem);margin-top:2.6rem}
+.step{position:relative;border-top:3px solid var(--line);padding-top:1.4rem}
+.step .n{font-family:var(--display);font-size:2rem;color:var(--orange);line-height:1;font-weight:800}
+.step h3{font-size:1.16rem;margin:.6rem 0 .4rem}
+.step p{font-size:.92rem}
+.step::after{content:"";position:absolute;top:-3px;left:0;width:34px;height:3px;background:var(--orange)}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.steps{grid-template-columns:1fr}}
+
+/* ============ RECENT WORK ============ */
+.work{background:var(--mist)}
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2.5vw,1.6rem);margin-top:2.6rem}
+.work-card{position:relative;border-radius:var(--r);overflow:hidden;background:var(--night);box-shadow:0 8px 24px rgba(22,24,31,.14)}
+.work-card img{width:100%;height:clamp(220px,26vw,300px);object-fit:cover;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.work-card:hover img{transform:scale(1.045)}
+.work-card figcaption{position:absolute;left:0;right:0;bottom:0;padding:.95rem 1.1rem;font-size:.86rem;font-weight:600;color:#fff;background:linear-gradient(180deg,transparent,rgba(22,24,31,.86))}
+.work-note{margin-top:1.4rem;font-size:.84rem}
+@media(max-width:900px){.work-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.work-grid{grid-template-columns:1fr}}
+
+/* ============ AREAS ============ */
+.chips{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.8rem}
+.chip{background:var(--white);border:1px solid var(--line);border-radius:999px;padding:.6rem 1.15rem;font-weight:600;font-size:.9rem;transition:border-color .2s,color .2s}
+.chip:hover{border-color:var(--orange);color:var(--orange-deep)}
+
+/* ============ REVIEWS ============ */
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2.5vw,1.6rem);margin-top:2.6rem}
+.rev{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:1.8rem 1.6rem}
+.rev .stars{color:var(--orange);font-size:1.05rem;letter-spacing:.15em;margin-bottom:.9rem}
+.rev p{font-size:.98rem;font-style:normal}
+.rev .who{margin-top:1.1rem;font-size:.82rem;font-weight:700;color:var(--ink)}
+.rev .who span{display:block;font-weight:500;color:var(--muted);font-size:.78rem}
+@media(max-width:900px){.reviews-grid{grid-template-columns:1fr;max-width:34rem}}
+@media(max-width:600px){.reviews-grid{max-width:none}}
+
+/* ============ CONTACT ============ */
+.contact{border-top:1px solid var(--line)}
+.contact .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+.contact-why{list-style:none;display:grid;gap:1rem;margin-top:1.6rem}
+.contact-why li{display:flex;gap:.75rem;align-items:flex-start;font-weight:600;font-size:.97rem}
+.contact-why svg{flex:none;width:20px;height:20px;stroke:var(--orange-deep);margin-top:2px}
+.contact-why span{opacity:.75;font-weight:500;display:block;font-size:.9rem;color:var(--muted)}
+.frow{display:grid;gap:.45rem;margin-bottom:1.1rem}
+.frow label{font-size:.86rem;font-weight:600}
+.frow input,.frow select,.frow textarea{font-family:inherit;font-size:1rem;padding:.85rem 1rem;border:1px solid var(--line);border-radius:10px;background:var(--white);color:var(--ink);transition:border-color .2s}
+.frow input:focus,.frow select:focus,.frow textarea:focus{outline:none;border-color:var(--orange)}
+.frow textarea{min-height:110px;resize:vertical}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:600px){.fgrid{grid-template-columns:1fr}}
+
+/* ============ FOOTER / STICKY CALL ============ */
+footer{background:var(--night);color:rgba(255,255,255,.72);padding:2.6rem 0}
+footer .container{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+footer p{color:rgba(255,255,255,.72);font-size:.9rem}
+.sticky-call{position:fixed;left:0;right:0;bottom:0;z-index:90;display:none;grid-template-columns:1fr 1fr;gap:.6rem;padding:.7rem .9rem calc(.7rem + env(safe-area-inset-bottom));background:rgba(234,235,231,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.sticky-call a{text-decoration:none;text-align:center;border-radius:999px;padding:.85rem;font-weight:700;font-size:.95rem}
+.sc-call{background:var(--night);color:#fff}
+.sc-call:hover{background:var(--orange)}
+.sc-quote{background:var(--orange);color:#fff}
+.sc-quote:hover{background:var(--orange-deep)}
+@media(max-width:900px){.sticky-call{display:grid}footer{padding-bottom:8.5rem}}
+
+html.js .rv{opacity:0;transform:translateY(22px);transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}.rv.d5{transition-delay:.4s}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.svc:hover,.btn{transform:none}.work-card img{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="container">
+    <a class="brand" href="#top">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#16181f"/><path d="M12 8v24M28 8v24M8 12h24M8 20h24M8 28h24" stroke="#e4572e" stroke-width="3"/><path d="M8 12h4M8 20h4M8 28h4M28 12h4M28 20h4M28 28h4" stroke="#f4f5f1" stroke-width="3"/></svg>
+      <span class="brand-name"><b>Atlas Construction</b><span>Building · Cardiff</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#why">Why Atlas</a></li>
+      <li><a href="#process">How it works</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact" style="color:var(--orange)">Free site visit</a></li>
+    </ul>
+    <a class="nav-phone" href="tel:+447429964695">📞 07429 964695</a>
+    <button class="nav-burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="container">
+      <div class="hero-inner">
+        <div>
+          <div class="kicker rv">Builder · Pentwyn, Cardiff</div>
+          <h1 class="rv">Buildings that <span>last,</span><br>jobs that add up.</h1>
+          <p class="lead rv">Extensions, loft conversions and full renovations across Cardiff. A builder who turns up when he says he will, quotes honestly, and leaves the site tidy.</p>
+          <div class="hero-ctas rv">
+            <a class="btn btn-orange" href="#contact">Book a free site visit</a>
+            <a class="btn btn-ghost" href="tel:+447429964695">Call 07429 964695</a>
+          </div>
+          <div class="hero-stats rv">
+            <div><div class="num"><span class="counter" data-to="20">0</span>+<small>*</small></div><div class="lbl">Years on sites</div></div>
+            <div><div class="num"><span class="counter" data-to="250">0</span>+<small>*</small></div><div class="lbl">Jobs finished</div></div>
+            <div><div class="num"><span class="counter" data-to="100">0</span>%<small>*</small></div><div class="lbl">Workmanship guarantee</div></div>
+          </div>
+        </div>
+        <div class="hero-photo rv">
+          <div class="hazard" aria-hidden="true"></div>
+          <img src="images/scaffold-builders.jpg" alt="Builders working on a roof from scaffolding" width="1200" height="2133" fetchpriority="high">
+        </div>
+      </div>
+    </div>
+    <div class="hazard" aria-hidden="true"></div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="sec-pad" id="services">
+    <div class="container">
+      <div class="eyebrow">What we build</div>
+      <h2 class="rv">One builder,<br>the whole job.</h2>
+      <div class="services-grid">
+        <div class="svc rv">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M6 20V9l4-3 4 3v11M14 20v-7h4v7"/><path d="M6 6V4h2"/></svg></div>
+          <h3>Extensions</h3>
+          <p>Side returns, rear and single-storey builds. Designed and built to add floor space and light without swallowing the garden.</p>
+        </div>
+        <div class="svc rv d1">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/></svg></div>
+          <h3>Loft conversions</h3>
+          <p>Rooms in the roof: dormers, skylights and full conversions with proper insulation, ventilation and a staircase that works.</p>
+        </div>
+        <div class="svc rv d2">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M9 10v9M7 14h2M15 14h2M7 7h2"/></svg></div>
+          <h3>Renovations</h3>
+          <p>Full reconfigures, knock-throughs and top-to-bottom refreshes. Old houses brought up to modern standard, inside and out.</p>
+        </div>
+        <div class="svc rv">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v6H4zM4 16v3h16v-3M12 7V4M12 4l1.5 1.5M12 4l-1.5 1.5"/></svg></div>
+          <h3>Brickwork &amp; stonework</h3>
+          <p>Extensions in matching brick, repointing, garden walls and retaining walls. Built square, level and true.</p>
+        </div>
+        <div class="svc rv d1">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 9h16M4 15h16M9 4v16M15 4v16M7 7h4M13 13h4"/></svg></div>
+          <h3>Structural repairs</h3>
+          <p>Timber work, wall ties, lintels and underpinning. The jobs most builders avoid, done properly with the right fixings.</p>
+        </div>
+        <div class="svc rv d2">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20c5-14 13-14 18 0"/><path d="M3 20h18M3 20v-2M21 20v-2"/><path d="M7 16h2M15 16h2M11 15v3"/></svg></div>
+          <h3>Groundworks &amp; driveways</h3>
+          <p>Footings, drainage and hardstanding. Block-paved or tarmac drives and paths that drain properly and stay level.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="why sec-pad" id="why">
+    <div class="container">
+      <div class="wrap">
+        <div>
+          <div class="eyebrow">Why Atlas</div>
+          <h2 class="rv">No site managers. No subbies you never meet.</h2>
+          <p class="rv">One accountable builder from first visit to handover. You deal with the same person who does the work.</p>
+          <ul class="why-list">
+            <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Fixed, itemised quotes<span>No extras magicked up mid-job. If the price changes, you'll be told why, before the work.</span></li>
+            <li class="rv d1"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Tidy site, every day<span>Tools packed away, waste skipped, neighbours' access kept clear.</span></li>
+            <li class="rv d2"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Workmanship guaranteed<span>We build to last, and we stand behind it in writing.</span></li>
+            <li class="rv d3"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Fully insured<span>Public liability cover on every job, every day.</span></li>
+          </ul>
+        </div>
+        <div class="why-photo rv">
+          <img src="images/roof-construction.jpg" alt="New roof under construction on a building" loading="lazy" width="1200" height="1598">
+          <div class="hazard" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="sec-pad" id="process">
+    <div class="container">
+      <div class="eyebrow">How it works</div>
+      <h2 class="rv">From first call<br>to finished build.</h2>
+      <div class="steps">
+        <div class="step rv"><div class="n">1</div><h3>Free site visit</h3><p>We look at the space, talk through what's possible, and you get an honest read on cost and timescale.</p></div>
+        <div class="step rv d1"><div class="n">2</div><h3>Fixed quote</h3><p>Itemised and in writing, with a clear start date. No jargon, no vague allowances.</p></div>
+        <div class="step rv d2"><div class="n">3</div><h3>The build</h3><p>Progress you can follow, photos as we go, and a site left tidy every evening.</p></div>
+        <div class="step rv d3"><div class="n">4</div><h3>Handover</h3><p>Final walkthrough, snag-free finish, and aftercare if anything needs attention later.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECENT WORK -->
+  <section class="work sec-pad" id="work">
+    <div class="container">
+      <div class="eyebrow">Recent work</div>
+      <h2 class="rv">Built,<br>around Cardiff.</h2>
+      <div class="work-grid">
+        <figure class="work-card rv"><img src="images/scaffold-builders.jpg" alt="Builders installing roof panels from scaffolding" loading="lazy" width="1200" height="2133"><figcaption>Roof &amp; second fix · Cardiff</figcaption></figure>
+        <figure class="work-card rv d1"><img src="images/worker-craft.jpg" alt="Construction worker standing on a building site" loading="lazy" width="1200" height="1651"><figcaption>Site, Pentwyn</figcaption></figure>
+        <figure class="work-card rv d2"><img src="images/roof-construction.jpg" alt="New roof construction underway" loading="lazy" width="1200" height="1598"><figcaption>Extension first fix</figcaption></figure>
+        <figure class="work-card rv d3"><img src="images/crew-contract.jpg" alt="Construction crew roofing under a clear sky" loading="lazy" width="1200" height="2133"><figcaption>New-build team</figcaption></figure>
+        <figure class="work-card rv d4"><img src="images/finished-house.jpg" alt="Finished house exterior" loading="lazy" width="1200" height="1487"><figcaption>Completed renovation</figcaption></figure>
+        <figure class="work-card rv d5"><img src="images/contractor.jpg" alt="Contractor on a residential site" loading="lazy" width="1200" height="2133"><figcaption>Refurb, Roath</figcaption></figure>
+      </div>
+      <p class="work-note rv">* Placeholder photos: swap for Atlas' real site photos at launch.</p>
+    </div>
+  </section>
+
+  <!-- AREAS -->
+  <section class="sec-pad" id="areas">
+    <div class="container">
+      <div class="eyebrow">Coverage</div>
+      <h2 class="rv">Based in Cardiff,<br>working across the city.</h2>
+      <div class="chips rv">
+        <span class="chip">Cardiff</span><span class="chip">Pentwyn</span><span class="chip">Pontprennau</span>
+        <span class="chip">Llanishen</span><span class="chip">Cyncoed</span><span class="chip">Roath</span>
+        <span class="chip">Penylan</span><span class="chip">Thornhill</span><span class="chip">Lisvane</span>
+        <span class="chip">Llandaff</span><span class="chip">Rhiwbina</span><span class="chip">Vale of Glamorgan</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="sec-pad" id="reviews">
+    <div class="container">
+      <div class="eyebrow">Reviews</div>
+      <h2 class="rv">Cardiff homes,<br>standing by our work.</h2>
+      <div class="reviews-grid">
+        <div class="rev rv"><div class="stars">★★★★★</div><p>Rear extension finished two weeks early and the site was spotless every evening. The neighbours asked who the builders were. That says it all.</p><div class="who">David W.<span>Extension, Pentwyn</span></div></div>
+        <div class="rev rv d1"><div class="stars">★★★★★</div><p>Quoted exactly what he charged, told us what we could cut to save money, and did work the surveyor said was better than new build.</p><div class="who">Rachel M.<span>Loft conversion, Cyncoed</span></div></div>
+        <div class="rev rv d2"><div class="stars">★★★★★</div><p>Three rooms knocked into one open kitchen. Old house, plaster, steel beam, the lot. Kept us informed every step.</p><div class="who">Tom B.<span>Renovation, Roath</span></div></div>
+      </div>
+      <p style="margin-top:1.4rem;font-size:.84rem">* Review names and job details are placeholders: replace with real reviews at launch.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact sec-pad" id="contact">
+    <div class="container">
+      <div class="wrap">
+        <div>
+          <div class="eyebrow">Free site visit</div>
+          <h2 class="rv">Tell us what<br>you're planning.</h2>
+          <p class="rv" style="margin-top:1.2rem;max-width:26rem">Send the basics and we'll call you back to arrange a free site visit and a fixed, no-obligation quote.</p>
+          <ul class="contact-why">
+            <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>Call <a href="tel:+447429964695" style="color:var(--orange-deep);font-weight:700">07429 964695</a><span>9am–6pm, Mon–Sat</span></li>
+            <li class="rv d1"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.3-7-11a7 7 0 0 1 14 0c0 5.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>131 Bryn Heulog, Pentwyn, Cardiff<span>CF23 7JE</span></li>
+            <li class="rv d2"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18"/></svg>Free site visits<span>No-obligation, anywhere in Cardiff</span></li>
+          </ul>
+        </div>
+        <form class="rv" id="quoteForm" novalidate>
+          <div class="frow">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="frow">
+            <label for="f-phone">Phone number</label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+          </div>
+          <div class="frow">
+            <label for="f-area">Area / postcode</label>
+            <input id="f-area" name="postcode" type="text" autocomplete="postal-code">
+          </div>
+          <div class="frow">
+            <label for="f-svc">What are you planning?</label>
+            <select id="f-svc" name="service">
+              <option value="Extension">Extension</option>
+              <option value="Loft conversion">Loft conversion</option>
+              <option value="Renovation">Renovation</option>
+              <option value="Brickwork / structural">Brickwork / structural</option>
+              <option value="Groundworks / driveway">Groundworks / driveway</option>
+              <option value="Something else">Something else</option>
+            </select>
+          </div>
+          <div class="frow">
+            <label for="f-msg">Tell us about the job</label>
+            <textarea id="f-msg" name="message"></textarea>
+          </div>
+          <button class="btn btn-orange" type="submit" style="width:100%;justify-content:center">Request a call back</button>
+          <p id="formMsg" role="status" style="margin-top:.9rem;font-size:.9rem;display:none"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>© <span id="yr"></span> Atlas Construction · Cardiff</p>
+    <a class="nav-phone" href="tel:+447429964695" style="background:var(--orange)">📞 07429 964695</a>
+  </div>
+</footer>
+
+<div class="sticky-call">
+  <a class="sc-call" href="tel:+447429964695">Call now</a>
+  <a class="sc-quote" href="#contact">Free site visit</a>
+</div>
+
+<script>
+// year
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// nav scrolled
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10), {passive:true});
+
+// mobile menu
+const burger = document.getElementById('burger');
+const links = document.getElementById('navLinks');
+burger.addEventListener('click', () => {
+  const open = document.body.classList.toggle('menu-open');
+  burger.setAttribute('aria-expanded', open);
+});
+links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  document.body.classList.remove('menu-open');
+  burger.setAttribute('aria-expanded', 'false');
+}));
+
+// reveals — content is NEVER left hidden. If the observer can't run,
+// a fallback force-shows everything so the page is never blank.
+try {
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), {threshold:.15, rootMargin:'0 0 -40px 0'});
+    document.querySelectorAll('.rv').forEach(el => io.observe(el));
+    setTimeout(() => {
+      document.querySelectorAll('.rv:not(.in)').forEach(el => el.classList.add('in'));
+    }, 2000);
+  } else {
+    document.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
+  }
+} catch (err) {
+  document.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
+}
+
+// counters
+const cio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const el = e.target;
+  const to = +el.dataset.to, dur = 1200, t0 = performance.now();
+  const tick = now => {
+    const p = Math.min((now - t0) / dur, 1);
+    el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+    if (p < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+  cio.unobserve(el);
+}), {threshold:.5});
+document.querySelectorAll('.counter').forEach(c => cio.observe(c));
+
+// form (demo)
+const form = document.getElementById('quoteForm');
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const msg = document.getElementById('formMsg');
+  msg.style.display = 'block';
+  msg.style.color = 'var(--orange-deep)';
+  msg.textContent = 'Thanks — Atlas Construction will call you back. (Demo form: wire to Web3Forms/Formspree at launch.)';
+  form.reset();
+});
+</script>
+</body>
+</html>

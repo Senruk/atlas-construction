@@ -1,0 +1,13 @@
+# temp screenshots / verification renders
+_*.png
+*.tmp
+
+# image tool cache
+.impeccable/
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# internal pitch material
+pitch-notes.md
